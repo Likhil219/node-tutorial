@@ -1,15 +1,28 @@
-const os = require('os');
+//Asynchronous way of reading a file
+//Asynchronously - non-blocking the execution of the next line of code until the current line is executed
+const {readFile, writeFile, read} = require('fs');
 
-const user = os.userInfo();
-console.log(user);
+readFile('./modules/fs/first.txt', 'utf8', (err, result) =>{
+    if(err){
+        console.log(err);
+        return;
+    }
+    const first = result;
+    readFile('./modules/fs/second.txt', 'utf8', (err, result) =>{
+        if(err){
+            console.log(err);
+            return;
+        }
+        const second = result;
+        writeFile('./modules/fs/result-async.txt',
+        `Here is the result : ${first}, ${second}`, (err, result) =>{
+            if(err){
+                console.log(err);
+                return;
+            }
+            console.log('done with this task');
+        })
+    })
 
-// method returns the system uptime in seconds
-console.log(`The system uptime is ${os.uptime} seconds`);
 
-const currentOs = {
-    name : os.type(),
-    release:os.release(),
-    totalMem: os.totalmem(),
-    freeMem: os.freemem(),
-}
-console.log(currentOs);
+})
